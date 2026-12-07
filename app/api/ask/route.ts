@@ -22,8 +22,8 @@ export async function POST(req: Request) {
       ],
     });
 
-    const reply =
-      message.content[0].type === 'text' ? message.content[0].text : '';
+    const textBlock = message.content.find((block) => block.type === 'text');
+const reply = textBlock && 'text' in textBlock ? textBlock.text : '';
 
     return NextResponse.json({ answer: reply });
   } catch (error) {
